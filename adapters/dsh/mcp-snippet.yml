@@ -1,0 +1,11 @@
+# DSH 的 dsh-mcp-manager 配置片段（qj serve 已实现）
+# server 名称须匹配 [A-Za-z0-9_-]{1,32}
+- id: mcp-manager
+  config:
+    servers:
+      qj:
+        transport: stdio
+        command: <QJ_EXE_ABS_PATH>
+        args: ["serve", "--workspace", "<WORKSPACE>"]
+        cwd: "<WORKSPACE>"
+        enabled: true

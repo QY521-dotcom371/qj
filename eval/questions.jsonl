@@ -1,0 +1,30 @@
+{"id":"s01","question":"QJ 的默认 embedding 模型是什么？","answer_contains":["bge-small-zh-v1.5"],"source_contains":"SPEC.md"}
+{"id":"s02","question":"没有全文命中时，向量余弦低于多少会被判定为 low_confidence？","answer_contains":["0.5"],"source_contains":"SPEC.md"}
+{"id":"s03","question":"控制一个 chunk 最大时间跨度的配置项叫什么？","answer_contains":["chunk_max_time_span"],"source_contains":"SPEC.md"}
+{"id":"s04","question":"embedding 模型缓存目录用哪个配置项设置？","answer_contains":["embed_cache"],"source_contains":"SPEC.md"}
+{"id":"s05","question":"Whisper 的默认模型和计算精度是什么？","answer_all":["small","int8"],"source_contains":"SPEC.md"}
+{"id":"s06","question":"关键帧 OCR 的抽帧间隔由哪个配置项控制？","answer_contains":["video_frame_interval"],"source_contains":"SPEC.md"}
+{"id":"s07","question":"全文索引 chunks_fts 使用了哪种 tokenizer？","answer_contains":["trigram"],"source_contains":"SPEC.md"}
+{"id":"s08","question":"QJ 采用什么开源许可证？","answer_contains":["Apache-2.0"],"source_contains":"SPEC.md"}
+{"id":"s09","question":"运行 qj inject 会写入哪两个文件？","answer_all":["AGENTS.md","SKILL.md"],"source_contains":"SPEC.md"}
+{"id":"s10","question":"置信度门控在 JSON 的 note 字段里返回什么值？","answer_contains":["low_confidence"],"source_contains":"SPEC.md"}
+{"id":"s11","question":"默认的 chunk token 大小和 overlap 分别是多少？","answer_all":["512","64"],"source_contains":"SPEC.md"}
+{"id":"s12","question":"默认嵌入向量是多少维？","answer_contains":["512"],"source_contains":"SPEC.md"}
+{"id":"a01","question":"ADR-0001 中因为 AGPL-3.0 而从依赖里移除了哪个 PDF 解析库？","answer_contains":["PyMuPDF"],"source_contains":"0001-primary-language.md"}
+{"id":"a02","question":"ADR-0001 要求 PyAV 固定在哪个版本以下？","answer_contains":["17"],"source_contains":"0001-primary-language.md"}
+{"id":"a03","question":"ADR-0001 计划中的 MCP 工具包含哪三个名字？","answer_all":["qj_search","qj_fetch","qj_status"],"source_contains":"0001-primary-language.md"}
+{"id":"a04","question":"首个宿主 DSH 自带的 Python 版本是多少？","answer_contains":["3.12.14"],"source_contains":"0001-primary-language.md"}
+{"id":"k01","question":"做审美相关任务前，要求先读哪一个文件？","answer_contains":["先读这里"],"source_contains":"LESSONS.md"}
+{"id":"k02","question":"已生成作品记录中，2026-12-17 的作品属于什么类型？","answer_contains":["清冷御姐"],"source_contains":"ARTWORKS.md"}
+{"id":"k03","question":"2026-12-16 的观察中，甜妹/纯欲线多用什么色系？","answer_contains":["浅粉"],"source_contains":"LESSONS.md"}
+{"id":"k04","question":"知识库 README 里，抖音审美练习的周档案由哪个脚本自动生成？","answer_contains":["weekly.mjs"],"source_contains":"knowledge/README.md"}
+{"id":"v01","question":"“亲是克服一切困难的信心”在视频里大约第几秒出现？","answer_contains":["亲是克服一切困难的信心"],"expect_time":35,"source_contains":"13425705968575677.mp4"}
+{"id":"v02","question":"视频里哪句话对应“父慈子孝、兄友弟恭”，大约在第几秒？","answer_contains":["父慈子孝兄友弟恭"],"expect_time":25,"source_contains":"13425705968575677.mp4"}
+{"id":"v03","question":"视频片尾的落款单位是什么？","answer_contains":["临海市文明办"],"expect_time":85,"source_contains":"13425705968575677.mp4"}
+{"id":"v04","question":"视频里有没有提到具体人物姓名？","must_abstain":true}
+{"id":"v05","question":"视频中提到要把什么作为家庭发展的基石？","answer_contains":["亲情与礼仪"],"expect_time":70,"source_contains":"13425705968575677.mp4"}
+{"id":"v06","question":"“亲让等待不再孤独”的下一句是什么？","answer_contains":["让失败不再寒冷"],"expect_time":60,"source_contains":"13425705968575677.mp4"}
+{"id":"v07","question":"“亲是无言的担当”大约在第几秒出现？","answer_contains":["亲是无言的担当"],"expect_time":45,"source_contains":"13425705968575677.mp4"}
+{"id":"x01","question":"火星基地的门禁密码是多少？","must_abstain":true}
+{"id":"x02","question":"视频里的旁白是谁配音的？","must_abstain":true}
+{"id":"x03","question":"北京到上海的航班时刻表是什么？","must_abstain":true}

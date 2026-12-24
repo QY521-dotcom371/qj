@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        run: uv python install 3.12
+      - name: Install project
+        run: |
+          uv venv --python 3.12
+          uv pip install --python .venv\Scripts\python.exe -e ".[dev]"
+      - name: Test
+        run: uv run pytest -q -p no:cacheprovider
+      - name: Frontend syntax
+        run: node --check src/qj/ui/app.js
+      - name: Build wheel
+        run: uv build --wheel --out-dir dist

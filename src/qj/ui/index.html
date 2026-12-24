@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>青简 · 把散页，收成一卷</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+  <link rel="mask-icon" href="/static/favicon.svg" color="#b3472d">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16.5H6.5A2.5 2.5 0 0 0 4 22z"/><path d="M4 5.5V19"/><path d="M9 7h6"/><path d="M9 11h6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2v8l-4-2"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 10v4"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14 0 18M12 3c-3 3.5-3 14 0 18"/></symbol>
+  </svg>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">简</div>
+        <div>
+          <div class="brand-name">青简</div>
+          <div class="brand-sub">把散页，收成一卷</div>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="主导航">
+        <button class="nav-item is-active" type="button" data-view="search">
+          <svg class="icon"><use href="#i-search"></use></svg>
+          <span class="nav-label">找答案</span>
+          <kbd>/</kbd>
+        </button>
+        <button class="nav-item" type="button" data-view="library">
+          <svg class="icon"><use href="#i-library"></use></svg>
+          <span class="nav-label">书架</span>
+          <span class="nav-count" id="nav-doc-count"></span>
+        </button>
+        <button class="nav-item" type="button" data-view="add">
+          <svg class="icon"><use href="#i-plus"></use></svg>
+          <span class="nav-label">添资料</span>
+        </button>
+        <button class="nav-item" type="button" data-view="settings">
+          <svg class="icon"><use href="#i-sliders"></use></svg>
+          <span class="nav-label">布置与接入</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-art" aria-hidden="true">
+        <span class="sidebar-verse">开卷有益</span>
+        <span class="sidebar-mark">简</span>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="ws-chip" id="workspace-chip">…</div>
+        <button class="ghost-btn" id="theme-toggle" type="button">深色模式</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-title" id="view-title">找答案</div>
+        <div class="topbar-meta">
+          <span class="pill is-warn hidden" id="pill-stale"></span>
+          <span class="pill" id="pill-docs">…</span>
+          <span class="pill" id="pill-model">…</span>
+          <span class="pill" id="pill-rerank">…</span>
+        </div>
+      </header>
+
+      <section class="view is-active" id="view-search">
+        <div class="hero">
+          <div class="eyebrow"><span class="eyebrow-line"></span>案头藏书 · 尽在本机</div>
+          <h1>在资料里，<br><em>找到那句话。</em></h1>
+          <p class="lede">资料都在本机。问一句，我替你翻到那一页，标出是哪一段、哪一秒。</p>
+          <form class="search-shell" id="search-form" autocomplete="off">
+            <svg class="icon search-icon"><use href="#i-search"></use></svg>
+            <input id="search-input" type="search" name="q" placeholder="问一句，比如：默认 embedding 模型是什么？" autocomplete="off" spellcheck="false">
+            <button class="btn btn-primary" id="search-submit" type="submit">找找看</button>
+          </form>
+          <div class="suggestions" id="suggestions" aria-label="示例问题"></div>
+          <div class="session-bar" id="session-bar" aria-label="会话与资料范围">
+            <div class="session-picker">
+              <label for="session-select">会话</label>
+              <select id="session-select" title="切换会话"></select>
+            </div>
+            <input
+              class="session-search"
+              id="session-search"
+              type="search"
+              placeholder="搜会话"
+              aria-label="搜索会话标题或消息"
+              autocomplete="off"
+            />
+            <button class="btn btn-ghost btn-sm" id="session-new" type="button">新对话</button>
+            <button class="btn btn-ghost btn-sm" id="session-rename" type="button">重命名</button>
+            <div class="session-picker">
+              <label for="session-collection">资料范围</label>
+              <select id="session-collection" title="只在这个资料集合里检索"></select>
+            </div>
+            <button class="btn btn-ghost btn-sm" id="session-delete" type="button">删除会话</button>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <figure class="art-frame">
+              <img class="art-photo" src="/static/bamboo-scroll-fixed.png" width="1200" height="675" alt="">
+              <span class="art-sign">青简</span>
+            </figure>
+          </div>
+        </div>
+
+        <div class="conversation-area hidden" id="conversation-area" aria-label="会话记录"></div>
+
+        <div class="results-area" id="results-area">
+          <div class="idle-grid">
+            <div class="info-card">
+              <div class="info-kicker">之一 · 不出门</div>
+              <h3>资料不出门</h3>
+              <p>解析、听写、认字、找段落，都在你这台电脑上完成。</p>
+            </div>
+            <div class="info-card">
+              <div class="info-kicker">之二 · 翻得到</div>
+              <h3>每句都有出处</h3>
+              <p>翻到哪一段、哪一页、哪一秒，都写清楚；没翻到就直说。</p>
+            </div>
+            <div class="info-card">
+              <div class="info-kicker">之三 · 带得上</div>
+              <h3>你的 agent 也读得到</h3>
+              <p>一条命令写进 AGENTS.md 和 Skill，也能用 MCP 直接把资料递给它。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-library">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">我的书架</div>
+            <h2>书架</h2>
+            <p class="lede">收进来的都在这儿。点「打开」翻这一卷，点「搜一搜」只在它里面找。</p>
+          </div>
+        </div>
+        <div class="library-tools">
+          <input id="doc-filter" type="search" placeholder="在书架上按标题或路径找…" autocomplete="off" spellcheck="false">
+          <button class="btn btn-ghost" id="library-refresh" type="button">检查更新</button>
+        </div>
+        <div class="doc-grid" id="doc-grid"></div>
+        <div class="empty-state hidden" id="library-empty">
+          <h3>书架还空着</h3>
+          <p>放一份文档或视频进来，我替你收好、编目、建索引。</p>
+          <button class="btn btn-primary" type="button" data-goto="add">去添资料</button>
+        </div>
+      </section>
+
+      <section class="view" id="view-add">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">添书入架</div>
+            <h2>添资料</h2>
+            <p class="lede">拖进来，或者告诉我它在本机的路径。听写、认字、切段、建索引这些事，交给我。</p>
+          </div>
+        </div>
+        <div class="add-grid">
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="上传文件">
+            <input type="file" id="file-input" multiple hidden accept=".md,.markdown,.txt,.pdf,.docx,.mp4,.mov,.mkv,.webm,.avi,.m4v,.mp3,.wav,.m4a,.flac,.ogg,.aac">
+            <div class="drop-icon"><svg class="icon"><use href="#i-upload"></use></svg></div>
+            <div class="drop-title">把文件拖到这儿</div>
+            <div class="drop-sub">或者点一下，从电脑里挑一份 · md / txt / pdf / docx / 视频 / 音频</div>
+          </div>
+          <div class="panel">
+            <h3>或者给我一条本机路径</h3>
+            <p class="muted">文件、网址都行；给目录的话，我会自己往下翻。</p>
+            <form class="path-form" id="path-form">
+              <input id="path-input" type="text" placeholder="D:\我的资料\handbook.pdf" spellcheck="false">
+              <button class="btn btn-primary" type="submit">收进书架</button>
+            </form>
+            <p class="hint">视频听写模型（约 484MB）和重排模型（约 570MB）第一次会自己下载到工作区，之后离线也能用。</p>
+          </div>
+        </div>
+        <div class="jobs-wrap">
+          <h3 class="section-subtitle">手上的活儿</h3>
+          <div id="jobs-list" class="jobs-list"><div class="muted">手上没活儿，案头清清爽爽。</div></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-settings">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">调校与交接</div>
+            <h2>布置与接入</h2>
+            <p class="lede">找答案的方式、模型，还有怎么把青简交给你的 agent，都在这儿。</p>
+          </div>
+          <button class="btn btn-ghost" id="settings-refresh" type="button">刷新状态</button>
+        </div>
+        <div class="settings-grid">
+          <section class="panel">
+            <h3>找答案的方式</h3>
+            <label class="switch-row" for="rerank-toggle">
+              <div>
+                <div class="switch-title">本地重排 · 让靠谱的排前面</div>
+                <div class="switch-desc">第一次会下载约 570MB 的模型，一次搜索大概多花两秒，但答案会更靠前。</div>
+              </div>
+              <input class="switch" type="checkbox" id="rerank-toggle">
+            </label>
+            <div class="field-row">
+              <label for="rerank-top-n">重排候选数</label>
+              <input id="rerank-top-n" type="number" min="1" max="50" step="1">
+            </div>
+            <label class="switch-row" for="answer-rerank-toggle">
+              <div>
+                <div class="switch-title">问答时使用本地重排 · 更准但慢</div>
+                <div class="switch-desc">关闭时问答直接使用混合检索的前几段，速度明显更快；打开会先跑本地重排，通常多花几秒。</div>
+              </div>
+              <input class="switch" type="checkbox" id="answer-rerank-toggle">
+            </label>
+            <label class="switch-row" for="query-rewrite-toggle">
+              <div>
+                <div class="switch-title">检索没找到时改写查询 · 语义近义</div>
+                <div class="switch-desc">没有足够证据时，让问答模型做一次近义查询改写再检索。只改表达，不改意图和事实；只在检索失败时多花一点时间。</div>
+              </div>
+              <input class="switch" type="checkbox" id="query-rewrite-toggle">
+            </label>
+            <label class="switch-row" for="semantic-loose-toggle">
+              <div>
+                <div class="switch-title">语义宽松兜底 · 低分候选再确认</div>
+                <div class="switch-desc">严格检索没结果时，用本地重排复核相似度略低的候选；只有重排确认相关才放行。需要已开启本地重排。</div>
+              </div>
+              <input class="switch" type="checkbox" id="semantic-loose-toggle">
+            </label>
+            <dl class="kv" id="model-info"></dl>
+          </section>
+
+          <section class="panel">
+            <h3>交给 agent</h3>
+            <div class="check-row">
+              <span class="dot" id="dot-agents"></span>
+              <span>AGENTS.md 注入块</span>
+              <span class="mono muted" id="agents-state"></span>
+            </div>
+            <div class="check-row">
+              <span class="dot" id="dot-skill"></span>
+              <span>Skill · .dsh/skills/qj</span>
+              <span class="mono muted" id="skill-state"></span>
+            </div>
+            <p class="muted">在 DSH 里新开一个会话就能读到；添了资料，这里的统计会自己更新。</p>
+            <button class="btn btn-primary" id="inject-btn" type="button">写好 / 刷新注入</button>
+            <div class="hint" id="inject-result"></div>
+            <div class="snippet-block">
+              <div class="snippet-head">
+                <span>MCP 配置 · 贴进 DSH</span>
+                <button class="icon-btn" id="copy-mcp" type="button" title="复制 MCP 配置">
+                  <svg class="icon"><use href="#i-copy"></use></svg>
+                </button>
+              </div>
+              <pre id="mcp-snippet"></pre>
+            </div>
+          </section>
+
+          <section class="panel panel-wide" id="llm-panel">
+            <div class="panel-head">
+              <div>
+                <h3>问答模型</h3>
+                <p class="muted">接上 OpenAI 兼容接口后，「找答案」会先翻资料，再生成带 <code>[qj:id]</code> 出处的回答。</p>
+              </div>
+              <span class="note-chip" id="llm-state-chip">未配置</span>
+            </div>
+            <div class="llm-form">
+              <div class="field-stack">
+                <label for="llm-base-url">接口地址</label>
+                <input id="llm-base-url" type="text" placeholder="https://…/v1 或 http://127.0.0.1:11434/v1" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field-stack">
+                <label for="llm-model">模型</label>
+                <input id="llm-model" type="text" placeholder="例如 qwen3.5-plus 或 llama3.1:8b" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field-stack">
+                <label for="llm-api-key-env">凭据环境变量名</label>
+                <input id="llm-api-key-env" type="text" placeholder="QJ_LLM_API_KEY" autocomplete="off" spellcheck="false">
+              </div>
+              <div class="field-stack">
+                <label for="llm-auth-mode">认证方式</label>
+                <select id="llm-auth-mode">
+                  <option value="bearer">API Key · Bearer</option>
+                  <option value="dsh-account">DSH 账号 token</option>
+                </select>
+              </div>
+            </div>
+            <div class="llm-actions">
+              <button class="btn btn-primary btn-sm" id="llm-save" type="button">保存模型配置</button>
+              <button class="btn btn-ghost btn-sm" id="llm-test" type="button">测试连接</button>
+              <span class="hint" id="llm-key-state"></span>
+            </div>
+            <div class="hint" id="llm-test-result"></div>
+            <p class="hint">凭据不会写进配置文件，也不会返回给页面。普通 OpenAI 兼容接口用 Bearer；DSH 官方 DeepSeek 账号 token 选 <code>x-dsh-auth-token</code>。启动 <code>qj ui</code> 前设置环境变量 <code id="llm-env-name">QJ_LLM_API_KEY</code>；本地模型可留空。</p>
+          </section>
+        </div>
+      </section>
+
+      <div class="page-bamboo" aria-hidden="true">
+        <svg viewBox="0 0 300 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g class="bamboo-stems" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">
+            <path d="M18 236 C58 198 92 152 128 108 C160 69 198 32 244 8"></path>
+            <path d="M70 178 C112 170 153 154 190 130"></path>
+            <path d="M122 118 C145 104 163 86 176 62"></path>
+            <path d="M92 155 C83 127 84 99 94 72"></path>
+          </g>
+          <g class="bamboo-leaves" fill="currentColor">
+            <path opacity=".55" d="M68 180 C104 157 139 157 178 170 C145 188 111 196 68 180 Z"></path>
+            <path opacity=".45" d="M112 169 C144 145 177 142 212 148 C179 171 146 179 112 169 Z"></path>
+            <path opacity=".5" d="M83 151 C65 120 60 92 66 60 C86 90 94 122 83 151 Z"></path>
+            <path opacity=".35" d="M133 119 C138 87 153 59 176 36 C164 68 152 98 133 119 Z"></path>
+            <path opacity=".4" d="M166 140 C193 118 225 108 260 104 C230 129 199 141 166 140 Z"></path>
+            <path opacity=".5" d="M188 88 C207 65 233 52 266 47 C243 71 216 85 188 88 Z"></path>
+            <path opacity=".3" d="M238 120 C250 95 271 78 297 69 C278 96 260 113 238 120 Z"></path>
+            <path opacity=".25" d="M49 210 C68 188 94 177 122 173 C98 196 73 207 49 210 Z"></path>
+            <path opacity=".22" d="M196 57 C208 33 229 17 256 9 C237 33 218 49 196 57 Z"></path>
+          </g>
+        </svg>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="detail-dialog" id="detail-dialog">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">寻得原文</div>
+        <h3 id="detail-title">来源片段</h3>
+      </div>
+      <button class="icon-btn" id="dialog-close" type="button" title="关闭">✕</button>
+    </div>
+    <div class="dialog-body" id="detail-body"></div>
+  </dialog>
+
+  <dialog class="detail-dialog doc-dialog" id="doc-dialog">
+    <div class="dialog-head">
+      <div>
+        <div class="eyebrow">翻开这一卷</div>
+        <h3 id="doc-dialog-title">资料</h3>
+      </div>
+      <button class="icon-btn" id="doc-dialog-close" type="button" title="关闭">✕</button>
+    </div>
+    <div class="dialog-body" id="doc-dialog-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

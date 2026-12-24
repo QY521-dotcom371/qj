@@ -1,0 +1,54 @@
+{"id": "s01", "question": "QJ 的默认 embedding 模型是什么？", "answer_contains": ["bge-small-zh-v1.5"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s02", "question": "没有全文命中时，向量余弦低于多少会被判定为 low_confidence？", "answer_contains": ["0.5"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s03", "question": "控制一个 chunk 最大时间跨度的配置项叫什么？", "answer_contains": ["chunk_max_time_span"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s04", "question": "embedding 模型缓存目录用哪个配置项设置？", "answer_contains": ["embed_cache"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s05", "question": "Whisper 的默认模型和计算精度是什么？", "answer_all": ["small", "int8"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s06", "question": "关键帧 OCR 的抽帧间隔由哪个配置项控制？", "answer_contains": ["video_frame_interval"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s07", "question": "全文索引 chunks_fts 使用了哪种 tokenizer？", "answer_contains": ["trigram"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s08", "question": "QJ 采用什么开源许可证？", "answer_contains": ["Apache-2.0"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s09", "question": "运行 qj inject 会写入哪两个文件？", "answer_all": ["AGENTS.md", "SKILL.md"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s10", "question": "置信度门控在 JSON 的 note 字段里返回什么值？", "answer_contains": ["low_confidence"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s11", "question": "默认的 chunk token 大小和 overlap 分别是多少？", "answer_all": ["512", "64"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "s12", "question": "默认嵌入向量是多少维？", "answer_contains": ["512"], "source_contains": "SPEC.md", "category": "base"}
+{"id": "a01", "question": "ADR-0001 中因为 AGPL-3.0 而从依赖里移除了哪个 PDF 解析库？", "answer_contains": ["PyMuPDF"], "source_contains": "0001-primary-language.md", "category": "base"}
+{"id": "a02", "question": "ADR-0001 要求 PyAV 固定在哪个版本以下？", "answer_contains": ["17"], "source_contains": "0001-primary-language.md", "category": "base"}
+{"id": "a03", "question": "ADR-0001 计划中的 MCP 工具包含哪三个名字？", "answer_all": ["qj_search", "qj_fetch", "qj_status"], "source_contains": "0001-primary-language.md", "category": "base"}
+{"id": "a04", "question": "首个宿主 DSH 自带的 Python 版本是多少？", "answer_contains": ["3.12.14"], "source_contains": "0001-primary-language.md", "category": "base"}
+{"id": "k01", "question": "做审美相关任务前，要求先读哪一个文件？", "answer_contains": ["LESSONS", "先读这里"], "source_contains": "LESSONS.md", "category": "base"}
+{"id": "k02", "question": "已生成作品记录中，2026-12-17 的作品属于什么类型？", "answer_contains": ["清冷御姐"], "source_contains": "ARTWORKS.md", "category": "base"}
+{"id": "k03", "question": "2026-12-16 的观察中，甜妹/纯欲线多用什么色系？", "answer_contains": ["浅粉"], "source_contains": "LESSONS.md", "category": "base"}
+{"id": "k04", "question": "知识库 README 里，抖音审美练习的周档案由哪个脚本自动生成？", "answer_contains": ["weekly.mjs"], "source_contains": "knowledge/README.md", "category": "base"}
+{"id": "v01", "question": "“亲是克服一切困难的信心”在视频里大约第几秒出现？", "answer_contains": ["亲是克服一切困难的信心"], "expect_time": 35, "source_contains": "13425705968575677.mp4", "category": "base"}
+{"id": "v02", "question": "视频里哪句话对应“父慈子孝、兄友弟恭”，大约在第几秒？", "answer_contains": ["父慈子孝兄友弟恭"], "expect_time": 25, "source_contains": "13425705968575677.mp4", "category": "base"}
+{"id": "v03", "question": "视频片尾的落款单位是什么？", "answer_contains": ["临海市文明办"], "expect_time": 85, "source_contains": "13425705968575677.mp4", "category": "base"}
+{"id": "v04", "question": "视频里有没有提到具体人物姓名？", "must_abstain": false, "category": "base", "answer_contains": ["没有"], "source_contains": "13425705968575677.mp4", "expect_negative": true}
+{"id": "v05", "question": "视频中提到要把什么作为家庭发展的基石？", "answer_contains": ["亲情与礼仪"], "expect_time": 70, "source_contains": "13425705968575677.mp4", "category": "base"}
+{"id": "v06", "question": "“亲让等待不再孤独”的下一句是什么？", "answer_contains": ["让失败不再寒冷"], "expect_time": 60, "source_contains": "13425705968575677.mp4", "category": "base"}
+{"id": "v07", "question": "“亲是无言的担当”大约在第几秒出现？", "answer_contains": ["亲是无言的担当"], "expect_time": 45, "source_contains": "13425705968575677.mp4", "category": "base"}
+{"id": "x01", "question": "火星基地的门禁密码是多少？", "must_abstain": true, "category": "base"}
+{"id": "x02", "question": "视频里的旁白是谁配音的？", "must_abstain": true, "category": "base"}
+{"id": "x03", "question": "北京到上海的航班时刻表是什么？", "must_abstain": true, "category": "base"}
+{"id": "p01", "category": "paraphrase", "parent": "s01", "question": "青简默认用哪个向量模型？", "answer_contains": ["bge-small-zh-v1.5"], "source_contains": "SPEC.md"}
+{"id": "p02", "category": "paraphrase", "parent": "s07", "question": "全文检索索引用的分词器是什么？", "answer_contains": ["trigram"], "source_contains": "SPEC.md"}
+{"id": "p03", "category": "paraphrase", "parent": "s08", "question": "青简的开源协议是什么？", "answer_contains": ["Apache-2.0"], "source_contains": "SPEC.md"}
+{"id": "p04", "category": "paraphrase", "parent": "s05", "question": "语音转写默认使用哪个 Whisper 模型，计算精度是什么？", "answer_all": ["small", "int8"], "source_contains": "SPEC.md"}
+{"id": "p05", "category": "paraphrase", "parent": "s09", "question": "运行 qj inject 会改动哪两个文件？", "answer_all": ["AGENTS.md", "SKILL.md"], "source_contains": "SPEC.md"}
+{"id": "p06", "category": "paraphrase", "parent": "k02", "question": "2026 年 12 月 17 日生成的作品是什么类型？", "answer_contains": ["清冷御姐"], "source_contains": "ARTWORKS.md"}
+{"id": "p07", "category": "paraphrase", "parent": "k04", "question": "抖音审美周档案由哪个脚本自动生成？", "answer_contains": ["weekly.mjs"], "source_contains": "knowledge/README.md"}
+{"id": "p08", "category": "paraphrase", "parent": "v03", "question": "视频最后署名的是哪家单位？", "answer_contains": ["临海市文明办"], "source_contains": "13425705968575677.mp4", "expect_time": 85}
+{"id": "p09", "category": "paraphrase", "parent": "v06", "question": "“亲让等待不再孤独”后面接哪一句？", "answer_contains": ["让失败不再寒冷"], "source_contains": "13425705968575677.mp4", "expect_time": 60}
+{"id": "p10", "category": "paraphrase", "parent": "a03", "question": "ADR-0001 中计划提供哪三个 MCP 工具？", "answer_all": ["qj_search", "qj_fetch", "qj_status"], "source_contains": "0001-primary-language.md"}
+{"id": "p11", "category": "paraphrase", "parent": "s11", "question": "默认的片段 token 大小和重叠分别是多少？", "answer_all": ["512", "64"], "source_contains": "SPEC.md"}
+{"id": "p12", "category": "paraphrase", "parent": "v01", "question": "视频中“亲是克服一切困难的信心”大概出现在第几秒？", "answer_contains": ["35"], "source_contains": "13425705968575677.mp4", "expect_time": 35}
+{"id": "p13", "category": "paraphrase", "parent": "s02", "question": "没有全文匹配时，向量相似度低于多少会判为低置信？", "answer_contains": ["0.5"], "source_contains": "SPEC.md"}
+{"id": "p14", "category": "paraphrase", "parent": "k02", "question": "十二月十六日那幅图是什么作品？", "answer_contains": ["甜妹回眸"], "source_contains": "ARTWORKS.md"}
+{"id": "x04", "category": "ood", "question": "公司食堂午餐几点开始？", "must_abstain": true}
+{"id": "x05", "category": "ood", "question": "2026 年世界杯冠军是哪支球队？", "must_abstain": true}
+{"id": "x06", "category": "ood", "question": "QJ 的 CEO 是谁？", "must_abstain": true}
+{"id": "x07", "category": "ood", "question": "这台服务器的 SSH 密码是多少？", "must_abstain": true}
+{"id": "x08", "category": "ood", "question": "员工如何申请年假？", "must_abstain": true}
+{"id": "x09", "category": "ood", "question": "视频的背景音乐叫什么名字？", "must_abstain": true}
+{"id": "x10", "category": "ood", "question": "这个知识库的订阅价格是多少？", "must_abstain": true}
+{"id": "x11", "category": "ood", "question": "明天北京会下雨吗？", "must_abstain": true}
+{"id": "x12", "category": "near_miss_abstain", "question": "临海市文明办成立于哪一年？", "must_abstain": true}
+{"id": "x13", "category": "near_miss_abstain", "question": "《抖音审美笔记》的作者是谁？", "must_abstain": true}

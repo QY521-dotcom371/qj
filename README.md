@@ -105,9 +105,9 @@
 
 | 找答案 | 添资料 |
 | --- | --- |
-| ![找答案](https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/home.png) | ![添资料](https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/add.png) |
+| ![找答案](https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/home.png) | ![添资料](https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/add.png) |
 
-![多轮对话](https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/session.png)
+![多轮对话](https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/session.png)
 
 ## 下载 Windows 用户版
 

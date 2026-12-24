@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/icon.png" width="112" alt="青简图标">
+  <img src="https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/icon.png" width="112" alt="青简图标">
 </p>
 
 <h1 align="center">青简 QJ</h1>
@@ -105,9 +105,9 @@
 
 | 找答案 | 添资料 |
 | --- | --- |
-| ![找答案](docs/assets/home.png) | ![添资料](docs/assets/add.png) |
+| ![找答案](https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/home.png) | ![添资料](https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/add.png) |
 
-![多轮对话](docs/assets/session.png)
+![多轮对话](https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/session.png)
 
 ## 下载 Windows 用户版
 

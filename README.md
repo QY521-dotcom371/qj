@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/QY521-dotcom371/qj/main/docs/assets/icon.png" width="112" alt="青简图标">
+  <img src="https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/icon.png" width="112" alt="青简图标">
 </p>
 
 <h1 align="center">青简 QJ</h1>

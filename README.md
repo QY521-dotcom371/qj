@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/icon.png" width="112" alt="青简图标">
+  <img src="https://cdn.jsdelivr.net/gh/QY521-dotcom371/QingJian@main/docs/assets/icon.png" width="112" alt="青简图标">
 </p>
 
 <h1 align="center">青简 QJ</h1>
@@ -12,11 +12,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/QY521-dotcom371/qj/releases/latest">下载 Windows 用户版</a>
+  <a href="https://github.com/QY521-dotcom371/QingJian/releases/latest">下载 Windows 用户版</a>
   ·
   <a href="docs/USER_GUIDE.md">使用手册</a>
   ·
   <a href="docs/SPEC.md">技术规格</a>
+  ·
+  <a href="https://gitee.com/hall-stake/QingJian">Gitee 镜像</a>
 </p>
 
 <p align="center">
@@ -105,13 +107,13 @@
 
 | 找答案 | 添资料 |
 | --- | --- |
-| ![找答案](https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/home.png) | ![添资料](https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/add.png) |
+| ![找答案](https://cdn.jsdelivr.net/gh/QY521-dotcom371/QingJian@main/docs/assets/home.png) | ![添资料](https://cdn.jsdelivr.net/gh/QY521-dotcom371/QingJian@main/docs/assets/add.png) |
 
-![多轮对话](https://cdn.jsdelivr.net/gh/QY521-dotcom371/qj@main/docs/assets/session.png)
+![多轮对话](https://cdn.jsdelivr.net/gh/QY521-dotcom371/QingJian@main/docs/assets/session.png)
 
 ## 下载 Windows 用户版
 
-[**前往 Releases 下载**](https://github.com/QY521-dotcom371/qj/releases/latest)
+[**前往 Releases 下载**](https://github.com/QY521-dotcom371/QingJian/releases/latest)
 
 用户包已经包含：
 
@@ -160,7 +162,7 @@ Key：不需要
 需要 Python 3.12+、[uv](https://docs.astral.sh/uv/) 和 Node.js（只用于检查前端语法）。
 
 ```powershell
-git clone https://github.com/QY521-dotcom371/qj.git
+git clone https://github.com/QY521-dotcom371/QingJian.git
 cd qj
 
 uv venv --python 3.12

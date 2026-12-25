@@ -11,6 +11,8 @@
   变成查得到、答得准、说得出出处的知识。
 </p>
 
+<p align="center"><strong>本地文档、网页、音视频知识库 · 带引用问答 · 支持 MCP 接入 AI Agent</strong></p>
+
 <p align="center">
   <a href="https://github.com/QY521-dotcom371/QingJian/releases/latest">下载 Windows 用户版</a>
   ·
